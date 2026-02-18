@@ -8,7 +8,23 @@ use self::LinkedList::*;
 
 impl<T> LinkedList<T>{
 	//add your code here:
+	pub fn empty()->Self{
+		return Tail;
+	}
+	pub fn new(t:T)->Self{
+		Head(t,Box::new(Tail))
+	}
+	pub fn push(self,t:T)->Self{
+		Head(t,Box::new(self))
+	}
+	pub fn push_back(&mut self,t:T){
+		match self{
+			Tail => *self = Head(t,Box::new(Tail)),
+			Head(_,next) => next.push_back(t),
+		}
+	}
 }
+
 
 #[cfg(test)]
 mod tests{
